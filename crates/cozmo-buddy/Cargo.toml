@@ -1,0 +1,17 @@
+[package]
+name = "cozmo-buddy"
+version = "0.1.0"
+edition = "2021"
+
+[[bin]]
+name = "cozmo-buddy"
+path = "src/buddy_main.rs"
+
+[[bin]]
+name = "cozmo-urge"
+path = "src/urge_main.rs"
+
+[dependencies]
+cozmo-core = { path = "../cozmo-core" }
+eframe = { version = "=0.27.2", default-features = false, features = ["glow", "default_fonts"] }
+sysinfo = "=0.30.13"
