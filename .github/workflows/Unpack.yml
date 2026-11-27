@@ -1,0 +1,27 @@
+name: unpack
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "cozmo.zip"
+
+permissions:
+  contents: write
+
+jobs:
+  unpack:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unzip project to repo root
+        run: |
+          unzip -o cozmo.zip -d unzipped
+          cp -r unzipped/cozmo/. .
+          rm -rf unzipped
+      - name: Commit folders
+        run: |
+          git config user.name "unpacker"
+          git config user.email "unpacker@users.noreply.github.com"
+          git add -A
+          git commit -m "Unpack Cozmo source" || echo "nothing to commit"
+          git push
